@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard • Esquina do Souza • Pompéia</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #0f1b33;
+      --text: #eaf1ff;
+      --muted: #a9b7d6;
+      --line: rgba(255,255,255,.08);
+      --good: #34d399;
+      --accent: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 700px at 15% -10%, rgba(96,165,250,.25), transparent 55%),
+                  radial-gradient(900px 600px at 95% 10%, rgba(52,211,153,.18), transparent 50%),
+                  var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1100px; margin: 28px auto 44px; padding: 0 18px; }
+    header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .title h1 { font-size: 20px; margin:0 0 6px; letter-spacing:.2px; }
+    .title p { margin:0; color:var(--muted); font-size:13px; line-height:1.35; }
+    .meta { text-align:right; color:var(--muted); font-size:12px; line-height:1.45; white-space:nowrap; }
+
+    .grid { display:grid; grid-template-columns:repeat(12, 1fr); gap:12px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .35px;
+      text-transform: uppercase;
+    }
+    .kpi { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+    .kpi .value { font-size:26px; font-weight:750; letter-spacing:.2px; }
+    .kpi .sub { font-size:12px; color:var(--muted); }
+
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:10px 10px; border-bottom:1px solid var(--line); }
+    th {
+      text-align:left; color:var(--muted); font-weight:650; font-size:12px;
+      text-transform:uppercase; letter-spacing:.25px;
+    }
+    td:last-child, th:last-child { text-align:right; }
+
+    .note { margin-top:10px; color:var(--muted); font-size:12px; line-height:1.45; }
+
+    @media (max-width: 920px) {
+      .span-4 { grid-column: span 12; }
+      header { flex-direction: column; }
+      .meta { text-align:left; white-space:normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Dashboard • Esquina do Souza • Pompéia</h1>
+        <p>Tráfego • Objetivo: <strong>Visitas ao perfil (Instagram)</strong></p>
+      </div>
+      <div class="meta">
+        <div>Investimento total: <strong>R$ 110,52</strong></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card span-4">
+        <h3>Alcance</h3>
+        <div class="kpi">
+          <div>
+            <div class="value">5.563</div>
+            <div class="sub">Pessoas impactadas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <h3>Impressões</h3>
+        <div class="kpi">
+          <div>
+            <div class="value">11.285</div>
+            <div class="sub">Total de exibições</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <h3>Visitas ao perfil</h3>
+        <div class="kpi">
+          <div>
+            <div class="value">214</div>
+            <div class="sub">Acessos ao Instagram</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <h3>Novos seguidores</h3>
+        <div class="kpi">
+          <div>
+            <div class="value">43</div>
+            <div class="sub">Crescimento de base</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <h3>Custo por visita</h3>
+        <div class="kpi">
+          <div>
+            <div class="value">R$ 0,52</div>
+            <div class="sub">Eficiência da campanha</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <h3>Investimento</h3>
+        <div class="kpi">
+          <div>
+            <div class="value">R$ 110,52</div>
+            <div class="sub">Valor investido</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-12">
+        <h3>KPIs (tabela)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Visitas ao perfil</td><td><strong>214</strong></td></tr>
+            <tr><td>Custo por visita ao perfil</td><td><strong>R$ 0,52</strong></td></tr>
+            <tr><td>Investimento</td><td><strong>R$ 110,52</strong></td></tr>
+            <tr><td>Alcance</td><td><strong>5.563</strong></td></tr>
+            <tr><td>Impressões</td><td><strong>11.285</strong></td></tr>
+            <tr><td>Novos seguidores no Instagram</td><td><strong>43</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <strong>Leitura estratégica:</strong> foco total em levar pessoas do anúncio para o perfil.
+          O anúncio impactou <strong>5.563</strong> pessoas e gerou <strong>214</strong> visitas ao Instagram,
+          com custo médio de <strong>R$ 0,52</strong> por visita e <strong>+43</strong> novos seguidores.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
